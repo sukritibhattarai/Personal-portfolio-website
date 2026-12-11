@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /assets/
+
+Disallow: /admin/
+Disallow: /internal/
+Disallow: /private/
+Disallow: /api/
