@@ -1,7 +1,102 @@
 (function () {
   var config = {
-    bookingUrl: ""
+    bookingUrl: "",
+    googleAnalyticsId: "G-4TZ8741NB2",
+    metaPixelId: "1484989446941700"
   };
+
+  function loadGoogleAnalytics() {
+    if (!config.googleAnalyticsId || window.__sukritiGaLoaded) return;
+    window.__sukritiGaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", config.googleAnalyticsId, {
+      anonymize_ip: true,
+      send_page_view: true
+    });
+
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(config.googleAnalyticsId);
+    document.head.appendChild(script);
+  }
+
+  function loadMetaPixel() {
+    if (!config.metaPixelId || window.__sukritiMetaPixelLoaded) return;
+    window.__sukritiMetaPixelLoaded = true;
+    /* Meta's standard loader, delayed until the visitor allows measurement. */
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = "2.0";
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", config.metaPixelId);
+    window.fbq("track", "PageView");
+  }
+
+  function loadMeasurementTools() {
+    loadGoogleAnalytics();
+    loadMetaPixel();
+  }
+
+  function setAnalyticsConsent(choice) {
+    try {
+      localStorage.setItem("sukriti_analytics_consent", choice);
+    } catch (error) {
+      // Analytics still follows the visitor's choice for the current page.
+    }
+    if (choice === "granted") loadMeasurementTools();
+  }
+
+  function initializeAnalytics() {
+    var savedConsent = null;
+    try {
+      savedConsent = localStorage.getItem("sukriti_analytics_consent");
+    } catch (error) {
+      // Storage can be unavailable in private browsing or hardened browsers.
+    }
+
+    if (savedConsent === "granted") {
+      loadMeasurementTools();
+      return;
+    }
+    if (savedConsent === "denied") return;
+
+    var privacyControlEnabled = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+    if (privacyControlEnabled) {
+      setAnalyticsConsent("denied");
+      return;
+    }
+
+    var notice = document.createElement("aside");
+    notice.className = "analytics-consent";
+    notice.setAttribute("role", "dialog");
+    notice.setAttribute("aria-label", "Analytics preferences");
+    notice.innerHTML = '<p><strong>Privacy choice</strong><br>May I use analytics and marketing measurement to understand website visits and improve this site?</p><div class="analytics-consent-actions"><button type="button" data-analytics-choice="denied">No thanks</button><button type="button" class="analytics-consent-accept" data-analytics-choice="granted">Allow measurement</button></div>';
+    notice.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-analytics-choice]");
+      if (!button) return;
+      setAnalyticsConsent(button.getAttribute("data-analytics-choice"));
+      notice.remove();
+    });
+    document.body.appendChild(notice);
+  }
+
+  initializeAnalytics();
 
   var menuButton = document.querySelector(".menu-button");
   var nav = document.querySelector(".site-nav");

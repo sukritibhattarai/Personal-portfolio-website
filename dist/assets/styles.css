@@ -320,3 +320,44 @@ h3 { font-size: 1.28rem; letter-spacing: -.02em; }
   .flow-step, .value-card { min-height: auto; }
   .flow-step span, .value-card span { margin-bottom: 24px; }
 }
+/* Analytics is loaded only after the visitor makes a privacy choice. */
+.analytics-consent {
+  position: fixed;
+  z-index: 1000;
+  right: 20px;
+  bottom: 20px;
+  width: min(420px, calc(100% - 40px));
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  background: #080808;
+  color: #fff;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.analytics-consent p { margin: 0; }
+.analytics-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+.analytics-consent button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.analytics-consent button:hover,
+.analytics-consent button:focus-visible { border-color: #fff; }
+.analytics-consent .analytics-consent-accept {
+  border-color: #a84ee7;
+  background: #a84ee7;
+}
