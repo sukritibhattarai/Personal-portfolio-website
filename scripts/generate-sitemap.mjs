@@ -20,6 +20,14 @@ function isNoIndex(html) {
     || /<meta\s+[^>]*content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots["']/i.test(html);
 }
 
+function canonicalUrl(html) {
+  const match = html.match(/<link\s+[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)
+    || html.match(/<link\s+[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["']/i);
+  if (!match) return null;
+  const url = new URL(match[1], siteOrigin);
+  return url.origin === siteOrigin ? url.href : null;
+}
+
 function pageUrl(filePath) {
   const relativePath = path.relative(outputDirectory, filePath).split(path.sep).join("/");
   const segments = relativePath.split("/");
@@ -47,7 +55,7 @@ const urls = [];
 for (const filePath of htmlFiles) {
   const html = await fs.readFile(filePath, "utf8");
   if (isNoIndex(html)) continue;
-  const url = pageUrl(filePath);
+  const url = canonicalUrl(html) || pageUrl(filePath);
   if (url) urls.push(url);
 }
 
