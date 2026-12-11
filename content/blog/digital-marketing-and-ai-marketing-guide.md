@@ -4,8 +4,10 @@ slug: "digital-marketing-and-ai-marketing-guide"
 description: "A practical guide to digital marketing and AI marketing for businesses in Nepal and international markets."
 date: "2026-12-11"
 author: "digitalsukritiaura"
-featuredImage: "/assets/ai-growth-hero.png"
+featuredImage: "/assets/ai-growth-hero.webp"
 imageAlt: "AI-powered digital marketing strategy supporting business growth"
+imageWidth: "1400"
+imageHeight: "583"
 seoTitle: "Digital Marketing and AI Marketing in Nepal & Beyond"
 metaDescription: "Explore digital marketing and AI marketing in Nepal and international markets, including SEO, content, Meta ads, websites and email automation."
 draft: "false"
@@ -80,7 +82,7 @@ AI can assist with research, drafting, campaign variations and follow-up workflo
 
 The right marketing approach depends on the customers a business wants to reach. A business serving people across Nepal may need clear local messaging, relevant search content and convenient ways to enquire. A business targeting international markets may need to adapt its message, offer, content and follow-up for different audiences.
 
-In both cases, the goal is the same: understand the audience, choose suitable channels and connect each activity to a useful next step. Explore Sukriti Digital’s [digital marketing and AI marketing services](/services.html) to see how strategy, search, content, advertising and automation can work together.
+In both cases, the goal is the same: understand the audience, choose suitable channels and connect each activity to a useful next step. Explore Sukriti Digital’s [digital marketing and AI marketing services](/services) to see how strategy, search, content, advertising and automation can work together.
 
 ## Important Digital and AI Marketing Services
 
@@ -249,4 +251,4 @@ You do not need to use every available tool or follow every new trend. You need 
 
 Sukriti Digital provides AI marketing, digital strategy, SEO, AEO, content creation, Meta advertising, website design and email automation services.
 
-[Book a Free Consultation Call](/contact.html#consultation) to discuss your business, identify your most important marketing opportunities and receive clearer next steps.
+[Book a Free Consultation Call](/contact#consultation) to discuss your business, identify your most important marketing opportunities and receive clearer next steps.

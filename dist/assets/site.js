@@ -82,11 +82,10 @@
       return;
     }
 
-    var notice = document.createElement("aside");
+    var notice = document.createElement("section");
     notice.className = "analytics-consent";
-    notice.setAttribute("role", "dialog");
-    notice.setAttribute("aria-label", "Analytics preferences");
-    notice.innerHTML = '<p><strong>Privacy choice</strong><br>May I use analytics and marketing measurement to understand website visits and improve this site?</p><div class="analytics-consent-actions"><button type="button" data-analytics-choice="denied">No thanks</button><button type="button" class="analytics-consent-accept" data-analytics-choice="granted">Allow measurement</button></div>';
+    notice.setAttribute("aria-labelledby", "analytics-consent-title");
+    notice.innerHTML = '<p class="analytics-consent-title" id="analytics-consent-title">Privacy choice</p><p>May I use analytics and marketing measurement to understand website visits and improve this site?</p><div class="analytics-consent-actions"><button type="button" data-analytics-choice="denied">No thanks</button><button type="button" class="analytics-consent-accept" data-analytics-choice="granted">Allow measurement</button></div>';
     notice.addEventListener("click", function (event) {
       var button = event.target.closest("[data-analytics-choice]");
       if (!button) return;
