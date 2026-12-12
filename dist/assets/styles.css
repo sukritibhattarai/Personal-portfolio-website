@@ -362,8 +362,8 @@ h3 { font-size: 1.28rem; letter-spacing: -.02em; }
 .analytics-consent button:hover,
 .analytics-consent button:focus-visible { border-color: #fff; }
 .analytics-consent .analytics-consent-accept {
-  border-color: #a84ee7;
-  background: #a84ee7;
+  border-color: #6d28d9;
+  background: #6d28d9;
 }
 
 /* Blog listing and generated article pages */
