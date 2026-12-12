@@ -124,7 +124,8 @@ function listingPage(articles) {
   <meta name="description" content="Clear, practical guidance on AI-powered digital marketing, lead generation, and connected marketing systems for growing businesses.">
   <link rel="canonical" href="${siteOrigin}/blog">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","@id":"${siteOrigin}/blog#blog","url":"${siteOrigin}/blog","name":"Sukriti Digital Marketing Insights","description":"Clear, practical guidance on AI-powered digital marketing for growing businesses.","publisher":{"@type":"Organization","name":"Digital Sukriti Aura","url":"${siteOrigin}/"}}</script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080808'/%3E%3Cpath d='M17 42c4 4 18 4 18-4 0-9-17-5-17-16 0-9 15-11 22-4' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M38 42V19h6c10 0 13 6 13 11s-3 12-13 12Z' fill='none' stroke='%23a84ee7' stroke-width='6'/%3E%3Ccircle cx='12' cy='31' r='4' fill='%23c987ef'/%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
@@ -159,6 +160,8 @@ function articlePage(article) {
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${escapeHtml(absoluteImage)}">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":${JSON.stringify(article.title)},"description":${JSON.stringify(article.metaDescription)},"image":${JSON.stringify(absoluteImage)},"datePublished":"${escapeHtml(article.date)}","dateModified":"${escapeHtml(article.date)}","author":{"@type":"Organization","name":${JSON.stringify(article.author)}},"publisher":{"@type":"Organization","name":"Digital Sukriti Aura","url":"${siteOrigin}/","logo":{"@type":"ImageObject","url":"${siteOrigin}/assets/sukriti-digital-logo-v2.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"${canonical}"},"inLanguage":"en"}</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
